@@ -4,7 +4,7 @@ Pós-graduação **UniPDS · Engenharia de IA Aplicada** · Disciplina 4: *Cria�
 
 Este repositório reúne o que construí e aprendi na disciplina: **dois projetos funcionais**, **notas de estudo por unidade** e **uma página de portfólio publicada no GitHub Pages**.
 
-> **Demo:** `https://<seu-usuario>.github.io/<nome-do-repo>/` (portfólio) · `…/war-room/` (interface do OpsPilot)
+> **Demo:** `https://RickAmorim87.github.io/portifolio-Agentes-Aut-nomos/` (portfólio) · `…/war-room/` (interface do OpsPilot)
 
 ## Projetos
 
