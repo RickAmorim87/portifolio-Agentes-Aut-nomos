@@ -1,0 +1,55 @@
+# Publica: página de portfólio (site/) na raiz e a War Room (opspilot/web) em /war-room/
+# Pré-requisito (uma vez): Settings → Pages → Source = GitHub Actions
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: opspilot/web/package-lock.json
+
+      - name: Build War Room
+        working-directory: opspilot/web
+        run: |
+          npm ci
+          npm run build -- --base=/${{ github.event.repository.name }}/war-room/
+
+      - name: Montar site
+        run: |
+          mkdir -p _site/war-room
+          cp -r site/* _site/
+          cp -r opspilot/web/dist/* _site/war-room/
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

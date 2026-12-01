@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portfólio — Criação de Agentes Autônomos</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤖</text></svg>">
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--tx:#14181f;--mut:#5b6472;--ac:#0b7a75;--bd:#e1e5ea;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f141a;--card:#171e27;--tx:#e8ecf1;--mut:#9aa5b4;--ac:#4cc9c0;--bd:#26303c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:960px;margin:0 auto;padding:40px 20px}
+h1{font-size:2rem;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--mut);margin:0 0 24px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:36px}
+a.b{display:inline-block;padding:10px 16px;border-radius:8px;border:1px solid var(--ac);color:var(--ac);text-decoration:none;font-weight:600}
+a.b.p{background:var(--ac);color:var(--bg)}
+h2{font-size:1.2rem;margin:32px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:16px}
+.card h3{margin:0 0 6px;font-size:1rem}
+.card p{margin:0 0 10px;color:var(--mut);font-size:.92rem}
+.card a{color:var(--ac);font-size:.9rem}
+.n{color:var(--ac);font-weight:700}
+.tags span{display:inline-block;margin:0 6px 6px 0;padding:2px 10px;border:1px solid var(--bd);border-radius:99px;font-size:.85rem;color:var(--mut)}
+footer{margin-top:40px;color:var(--mut);font-size:.85rem}
+</style>
+</head>
+<body>
+<main>
+  <h1>Criação de Agentes Autônomos</h1>
+  <p class="sub">Portfólio da disciplina · Pós-graduação UniPDS — Engenharia de IA Aplicada. Dois projetos funcionais, 9 unidades e 25 aulas documentadas.</p>
+  <div class="btns">
+    <a class="b p" href="war-room/">Abrir a War Room (OpsPilot)</a>
+    <a class="b" id="repo" href="#">Ver o repositório</a>
+  </div>
+
+  <h2>Projetos</h2>
+  <div class="grid">
+    <div class="card"><h3>OpsPilot</h3><p>Copiloto de plantão para incidentes: raciocínio ReAct/Plan-and-Execute/Reflection, tools, MCP, memória semântica, grafo com roteador e fallback, trace auditável, aprovação humana e modo multiagente.</p><a data-p="opspilot">Código →</a></div>
+    <div class="card"><h3>notas-api</h3><p>API REST + CLI construída com agente de código (GitHub Copilot), com spec-driven development, guardrails e pre-commit hook.</p><a data-p="notas-api">Código →</a></div>
+  </div>
+
+  <h2>Trilha de estudo</h2>
+  <div class="grid" id="units"></div>
+
+  <h2>Competências</h2>
+  <div class="tags">
+    <span>Context engineering</span><span>Spec-Driven Development</span><span>ReAct</span><span>Plan-and-Execute</span><span>Reflection</span><span>LangGraph</span><span>MCP</span><span>Embeddings</span><span>Observabilidade</span><span>Human-in-the-loop</span><span>Multiagentes</span><span>CI/CD</span>
+  </div>
+
+  <footer>Código-base do material oficial da disciplina; organização, notas e publicação por mim.</footer>
+</main>
+<script>
+(function(){
+  var U=[
+    ["unidade-01-agentes-de-codigo","Arquitetura de agentes de código","Contexto, permissões, spec e revisão com GitHub Copilot."],
+    ["unidade-02-padroes-de-raciocinio","Padrões de raciocínio","ReAct, Plan-and-Execute e Reflection com benchmark por estado real."],
+    ["unidade-03-tool-use-e-mcp","Tool use e MCP","SQLite, tools resilientes e servidor MCP."],
+    ["unidade-04-memoria","Memória e reflexão","Memória episódica, semântica e refletor de aprendizado."],
+    ["unidade-05-contexto","Gerenciamento de contextos","Contexto como orçamento, sumarização e ContextBuilder."],
+    ["unidade-06-langgraph","LangGraph e workflows","Roteador estruturado, retry e fallback de modelo."],
+    ["unidade-07-observabilidade","Observabilidade e autonomia","Trace persistido, logs sem conteúdo e aprovação humana."],
+    ["unidade-08-war-room","OpsPilot publicado","War Room em React e deploy no GitHub Pages."],
+    ["unidade-09-multiagentes","Multi-agent systems","Supervisor, papéis restritos, blackboard e handoffs."]
+  ];
+  var host=location.hostname, seg=location.pathname.split("/").filter(Boolean)[0];
+  var ok=/\.github\.io$/.test(host)&&seg;
+  var repo=ok?"https://github.com/"+host.split(".")[0]+"/"+seg:"";
+  var tree=repo?repo+"/tree/main/":"";
+  var blob=repo?repo+"/blob/main/docs/modulos/":"";
+  var r=document.getElementById("repo");
+  if(repo){r.href=repo}else{r.style.display="none"}
+  var g=document.getElementById("units");
+  U.forEach(function(u,i){
+    var d=document.createElement("div");d.className="card";
+    var h=document.createElement("h3");
+    var n=document.createElement("span");n.className="n";n.textContent="U"+(i+1)+" ";
+    h.appendChild(n);h.appendChild(document.createTextNode(u[1]));
+    var p=document.createElement("p");p.textContent=u[2];
+    d.appendChild(h);d.appendChild(p);
+    if(repo){var a=document.createElement("a");a.href=blob+u[0]+".md";a.textContent="Ler notas →";d.appendChild(a)}
+    g.appendChild(d);
+  });
+  document.querySelectorAll("a[data-p]").forEach(function(a){
+    if(repo){a.href=tree+a.getAttribute("data-p")}else{a.style.display="none"}
+  });
+})();
+</script>
+</body>
+</html>
